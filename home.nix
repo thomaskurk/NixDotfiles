@@ -142,6 +142,8 @@ in {
     wine
     eza
     hyprpicker
+    steam-run
+    localsend
     playerctl
     vscodium-fhs
     alpaca

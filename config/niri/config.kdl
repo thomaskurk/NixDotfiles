@@ -7,3 +7,5 @@ include "monitors_user.kdl"
 include "settings.kdl"
 include "rebinds.kdl"
 include "user.kdl"
+
+include "noctalia.kdl"

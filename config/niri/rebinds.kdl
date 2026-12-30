@@ -111,11 +111,11 @@ binds {
     Super+Shift+Page_Down { move-column-to-workspace-down; }
     Super+Ctrl+Page_Up { move-workspace-up; }
     Super+Ctrl+Page_Down { move-workspace-down; }
-    Super+Tab { spawn "niri msg action toggle-overview"; }
+    Super+Tab { spawn "niri" "msg" "action" "toggle-overview"; }
     Super+Return { spawn "kitty"; }
     Super+E { spawn "nautilus"; }
     Super+B { spawn "firefox"; }
-    Super+N { spawn "kitty -e nvim"; }
+    Super+N { spawn "kitty" "-e" "nvim"; }
     Super+Alt+E { spawn "kitty" "-e" "yazi"; }
     Super+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
     Super+Escape { spawn-sh "noctalia msg panel-toggle control-center"; }
@@ -140,10 +140,6 @@ binds {
     XF86AudioPlay allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
     XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
     XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
-
-    XF86TouchpadToggle allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "toggle"; }
-    XF86TouchpadOn allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "on"; }
-    XF86TouchpadOff allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "off"; }
 
     Super+KP_End { focus-workspace 1; }
     Super+KP_Down { focus-workspace 2; }

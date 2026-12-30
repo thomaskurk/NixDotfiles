@@ -78,7 +78,36 @@ in {
   networking.networkmanager.enable = true;
   programs.nix-ld = {
     enable = true;
-    libraries = with pkgs; [stdenv.cc.cc];
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      glib
+      nss
+      nspr
+      atk
+      at-spi2-atk
+      cups
+      dbus
+      expat
+      libdrm
+      libGL
+      libGLU
+      alsa-lib
+      pango
+      cairo
+      gdk-pixbuf
+      libX11
+      libXcomposite
+      libXdamage
+      libXext
+      libXfixes
+      libXrandr
+      libxcb
+      libxkbcommon
+      libgbm
+      mesa
+      zlib
+      SDL2
+    ];
   };
 
   # DNS

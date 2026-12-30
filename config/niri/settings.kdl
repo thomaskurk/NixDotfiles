@@ -19,6 +19,7 @@ input {
 }
 
 layout {
+    background-color "transparent"
     gaps 12
     default-column-width { proportion 1.0; }
     center-focused-column "never"
@@ -80,6 +81,14 @@ gestures {
 
 overview {
     zoom 0.5
+        workspace-shadow {
+            off
+        }
+}
+
+layer-rule {
+    match namespace="^noctalia-wallpaper"
+    place-within-backdrop true
 }
 
 environment {
@@ -111,6 +120,13 @@ window-rule {
 window-rule {
     match app-id="kitty"
     opacity 0.9307
+}
+
+window-rule {
+    match app-id="localsend"
+    open-floating true
+    default-column-width { fixed 1280; }
+    default-window-height { fixed 820; }
 }
 
 window-rule {
