@@ -113,7 +113,6 @@ in {
     adw-gtk3
     python3
     prettier
-    quickshell
     steam
     zsh-history-substring-search
     zsh-syntax-highlighting
@@ -142,11 +141,13 @@ in {
     alejandra
     wine
     eza
+    hyprpicker
+    playerctl
     vscodium-fhs
     alpaca
+    kitty
     jan
     xdg-ninja
-    awww
     fastfetch
     (papirus-icon-theme.override {color = "white";})
     (prismlauncher.override {

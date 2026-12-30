@@ -66,7 +66,16 @@ in {
   };
 
   # Networking & Nix
-  networking.hostName = "nixos";
+  nix.settings = {
+    use-xdg-base-directories = true;
+    experimental-features = ["nix-command" "flakes"];
+
+    extra-substituters = ["https://noctalia.cachix.org"];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+  working.hostName = "nixos";
   networking.networkmanager.enable = true;
   programs.nix-ld = {
     enable = true;
@@ -87,10 +96,6 @@ in {
     };
   };
 
-  nix.settings = {
-    use-xdg-base-directories = true;
-    experimental-features = ["nix-command" "flakes"];
-  };
   zramSwap.enable = true;
 
   # Locale & input
@@ -122,7 +127,7 @@ in {
     };
   };
 
-  services.displayManager.defaultSession = "ryoku-niri";
+  services.displayManager.defaultSession = "niri";
   programs.niri.enable = true;
   programs.firefox.enable = true;
 
@@ -133,6 +138,10 @@ in {
       xdg-desktop-portal-gtk
       xdg-desktop-portal-gnome
     ];
+    config.niri = {
+      default = ["gnome" "gtk"];
+      "org.freedesktop.impl.portal.FileChooser" = "gtk";
+    };
   };
 
   # Spicetify
@@ -163,23 +172,13 @@ in {
   hardware.steam-hardware.enable = true;
 
   # Shell
-  programs.ryoku = {
+  programs.noctalia = {
     enable = true;
-    shell = "zsh";
-    updateFlake = "/home/thom17/NixDotfiles";
-    defaultCompositor = "niri";
-    browser = "firefox";
-    apps = {
-      ryomanager.enable = true;
-      ryoni.enable = true;
-      ryotunes.enable = true;
-      ryoport.enable = true;
-      ryofiles.enable = true;
-      hikari.enable = true;
-    };
-  };
+    recommendedServices.enable = true;
 
-  programs.ryoku.phone.enable = true;
+    # optional; see note below
+    # systemd.enable = true;
+  };
 
   # System services
   services.udisks2.enable = true;
@@ -187,6 +186,18 @@ in {
   services.gnome.gnome-keyring.enable = true;
   security.polkit.enable = true;
   programs.direnv.enable = true;
+
+  security.rtkit.enable = true;
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+  };
+
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
 
   services.openssh = {
     enable = true;
@@ -202,14 +213,9 @@ in {
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+
   nix.optimise.automatic = true;
   services.fstrim.enable = true;
-
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
-  };
 
   hardware.bluetooth = {
     enable = true;
@@ -255,7 +261,6 @@ in {
     git
     udiskie
     wlr-randr
-    polkit_gnome
   ];
 
   system.stateVersion = "26.11";

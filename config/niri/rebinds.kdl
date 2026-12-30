@@ -1,7 +1,6 @@
 binds {
     Super+Shift+S { spawn-sh "/run/current-system/sw/bin/niri msg action screenshot"; }
-    Super+Shift+O { spawn-sh "/run/current-system/sw/bin/oni-helper open"; }
-    Super+Shift+W repeat=false { spawn-sh "jq -e '.activeOwns | index(\"windowClose\")' \"${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/store/shells.json\" >/dev/null 2>&1 && ryoku-shell ipc call closeConfirm trigger || niri msg action close-window"; }
+    Super+Shift+W repeat=false { spawn-sh "niri msg action close-window"; }
     Super+Shift+F { fullscreen-window; }
     Super+T { toggle-window-floating; }
     Super+D { switch-preset-column-width; }
@@ -28,16 +27,11 @@ binds {
     Super+Ctrl+Alt+L { move-workspace-to-monitor-right; }
     Super+Ctrl+Alt+K { move-workspace-to-monitor-up; }
     Super+Ctrl+Alt+J { move-workspace-to-monitor-down; }
-    Super+Shift+P { spawn "ryoku-wm-niri" "act" "output.cycle"; }
-    Super+P { spawn "ryoku-app" "notes"; }
-    Super+Shift+J { spawn "ryotunes"; }
-    Super+slash { spawn "ryoku-shell" "cheatsheet"; }
-    Super+Shift+L { spawn "ryoku-shell" "lock"; }
-    Super+O { spawn "ryogami" "wallpaper" "ui"; }
     Super+Shift+bracketleft { focus-window-up; }
     Super+Shift+bracketright { focus-window-down; }
     Super+C { center-column; }
-    Alt+Tab { focus-window-previous; }
+    Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
+    Alt+Shift+Tab { spawn-sh "noctalia msg window-switcher hold reverse"; }
     Super+Home { focus-column-first; }
     Super+End { focus-column-last; }
     Super+Shift+Left { move-column-left; }
@@ -117,44 +111,40 @@ binds {
     Super+Shift+Page_Down { move-column-to-workspace-down; }
     Super+Ctrl+Page_Up { move-workspace-up; }
     Super+Ctrl+Page_Down { move-workspace-down; }
-    Super+Tab { spawn "ryoku-shell" "overview"; }
-    Super+Return { spawn "ryoku-app" "terminal"; }
-    Super+E { spawn "ryoku-app" "files"; }
-    Super+B { spawn "ryoku-app" "browser"; }
-    Super+N { spawn "ryoku-app" "editor"; }
+    Super+Tab { spawn "niri msg action toggle-overview"; }
+    Super+Return { spawn "kitty"; }
+    Super+E { spawn "nautilus"; }
+    Super+B { spawn "firefox"; }
+    Super+N { spawn "kitty -e nvim"; }
     Super+Alt+E { spawn "kitty" "-e" "yazi"; }
-    Super+Space { spawn "ryoku-shell" "launcher"; }
-    Alt+Space { spawn "ryoku-shell" "ask"; }
-    Super+Shift+G allow-inhibiting=false { spawn "ryoku-shell" "gamebar"; }
-    Super+Escape allow-inhibiting=false { spawn "ryoku-shell" "quicksettings"; }
-    Super+Shift+V { spawn "ryoku-summon" "--app-id" "dev.ryoku.ryoport" "ryoport"; }
-    Super+V { spawn "ryoku-shell" "clipboard"; }
-    Super+M { spawn "ryoku-shell" "visualizer"; }
-    Super+Shift+M { spawn "ryoku-shell" "visualizer-overlay"; }
-    Super+Alt+M { spawn "ryoku-shell" "visualizer-place"; }
-    Super+grave repeat=false { spawn "ryoku-shell" "voice"; }
-    Super+Ctrl+Escape allow-inhibiting=false repeat=false { spawn "ryoku" "agent" "stop"; }
-    Super+comma { spawn "ryoku-shell" "hub" "open"; }
-    Super+period { spawn "ryoku-shell" "subshell-settings"; }
-    Super+Shift+D { spawn "ryoku-shell" "hub" "open" "widgets"; }
+    Super+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Super+Escape { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Super+comma { spawn-sh "noctalia msg settings-toggle"; }
+    Super+Shift+L { spawn-sh "noctalia msg session lock"; }
+    Super+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Super+O { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Super+slash { show-hotkey-overlay; }
     Print { spawn-sh "env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" ryoku-cmd-ryoshot"; }
     Shift+Print { spawn-sh "env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" RYOSHOT_MODE=monitor ryoku-cmd-ryoshot"; }
     Super+Shift+C { spawn "hyprpicker" "-a"; }
-    Super+Shift+A { spawn "ryoku-restart-audio"; }
     Super+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "ryoku-volume" "up"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "ryoku-volume" "down"; }
-    XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute allow-when-locked=true repeat=false { spawn-sh "noctalia msg volume-mute"; }
     XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    XF86AudioPlay allow-when-locked=true repeat=false { spawn "ryoku-media" "play-pause"; }
-    XF86AudioPause allow-when-locked=true repeat=false { spawn "ryoku-media" "pause"; }
-    XF86AudioNext allow-when-locked=true { spawn "ryoku-media" "next"; }
-    XF86AudioPrev allow-when-locked=true { spawn "ryoku-media" "previous"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn "ryoku-cmd-brightness" "up"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "ryoku-cmd-brightness" "down"; }
+
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+
     XF86TouchpadToggle allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "toggle"; }
     XF86TouchpadOn allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "on"; }
     XF86TouchpadOff allow-when-locked=true { spawn "ryoku-wm-niri" "act" "input.touchpad" "off"; }
+
     Super+KP_End { focus-workspace 1; }
     Super+KP_Down { focus-workspace 2; }
     Super+KP_Next { focus-workspace 3; }

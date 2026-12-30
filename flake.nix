@@ -2,6 +2,7 @@
   description = "NixOS Flake";
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -9,10 +10,6 @@
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    ryoku = {
-      url = "github:Ryoku-dev/Ryoku-on-NixOS";
-      #inputs.imgborders.url = "github:mana-byte/imgborders";
     };
     helium-flake = {
       url = "github:oxcl/nix-flake-helium-browser";
@@ -24,9 +21,9 @@
     self,
     nixpkgs,
     home-manager,
-    ryoku,
     spicetify-nix,
     helium-flake,
+    noctalia,
     ...
   }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
@@ -34,8 +31,8 @@
       specialArgs = {inherit spicetify-nix;};
       modules = [
         ./configuration.nix
-        ryoku.nixosModules.default
         home-manager.nixosModules.home-manager
+        noctalia.nixosModules.default
         spicetify-nix.nixosModules.default
         {
           nixpkgs.overlays = [helium-flake.overlays.default];
