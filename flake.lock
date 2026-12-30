@@ -1,5 +1,18 @@
 {
   "nodes": {
+    "grub-theme": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798405662,
+        "narHash": "sha256-7GUhpfFZ2KnNTtRqdjrTOD3Uqfr5OhHXqfUDXjyREIc=",
+        "path": "/home/thom17/Documents/grub-theme",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/thom17/Documents/grub-theme",
+        "type": "path"
+      }
+    },
     "helium-flake": {
       "inputs": {
         "nixpkgs": [
@@ -89,6 +102,7 @@
     },
     "root": {
       "inputs": {
+        "grub-theme": "grub-theme",
         "helium-flake": "helium-flake",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
