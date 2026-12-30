@@ -75,7 +75,7 @@ in {
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
-  working.hostName = "nixos";
+  networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   programs.nix-ld = {
     enable = true;
