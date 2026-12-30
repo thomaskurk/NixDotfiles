@@ -3,6 +3,7 @@
   lib,
   pkgs,
   spicetify-nix,
+  grub-theme,
   ...
 }: let
   spicePkgs = spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
@@ -46,9 +47,7 @@ in {
       gfxpayloadEfi = "text";
       splashImage = lib.mkForce null;
       efiInstallAsRemovable = false;
-      theme = pkgs.runCommand "grub-theme" {} ''
-        cp -r ${./grub-theme} $out
-      '';
+      theme = grub-theme;
       configurationLimit = 5;
       extraEntries = ''
         menuentry "Windows 11" --class windows11 {

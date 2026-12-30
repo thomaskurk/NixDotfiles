@@ -15,6 +15,10 @@
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    grub-theme = {
+      url = "path:/home/thom17/Documents/grub-theme";
+      flake = false;
+    };
   };
 
   outputs = {
@@ -24,11 +28,12 @@
     spicetify-nix,
     helium-flake,
     noctalia,
+    grub-theme,
     ...
   }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = {inherit spicetify-nix;};
+      specialArgs = {inherit spicetify-nix grub-theme;};
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager
