@@ -1,0 +1,262 @@
+{
+  config,
+  lib,
+  pkgs,
+  spicetify-nix,
+  ...
+}: let
+  spicePkgs = spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in {
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
+  # Boot
+  boot = {
+    supportedFilesystems = ["ntfs"];
+    plymouth = {
+      enable = true;
+      theme = "bgrt";
+    };
+
+    # Enable "Silent boot"
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "rd.udev.log_level=3"
+      "rd.systemd.show_status=auto"
+    ];
+
+    loader.timeout = 30;
+  };
+
+  xdg.icons.fallbackCursorThemes = lib.mkForce ["breeze_cursors"];
+  programs.seahorse.enable = true;
+
+  # Bootloader
+  boot.loader = {
+    efi = {
+      canTouchEfiVariables = true;
+      efiSysMountPoint = "/boot";
+    };
+    grub = {
+      enable = true;
+      efiSupport = true;
+      device = "nodev";
+      gfxpayloadEfi = "text";
+      splashImage = lib.mkForce null;
+      efiInstallAsRemovable = false;
+      theme = pkgs.runCommand "grub-theme" {} ''
+        cp -r ${./grub-theme} $out
+      '';
+      configurationLimit = 5;
+      extraEntries = ''
+        menuentry "Windows 11" --class windows11 {
+          insmod part_gpt
+          insmod fat
+          insmod chain
+          search --no-floppy --fs-uuid --set=root 19F2-A1AB
+          chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+        }
+        menuentry "UEFI Firmware Settings" --class efi {
+          fwsetup
+        }
+      '';
+    };
+  };
+
+  # Networking & Nix
+  networking.hostName = "nixos";
+  networking.networkmanager.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [stdenv.cc.cc];
+  };
+
+  # DNS
+  networking.nameservers = [
+    "94.140.14.14#dns.adguard-dns.com"
+    "94.140.15.15#dns.adguard-dns.com"
+  ];
+
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNSOverTLS = "true";
+      Domains = ["~."];
+    };
+  };
+
+  nix.settings = {
+    use-xdg-base-directories = true;
+    experimental-features = ["nix-command" "flakes"];
+  };
+  zramSwap.enable = true;
+
+  # Locale & input
+  time.timeZone = "Europe/Istanbul";
+  services.xserver.xkb.layout = "us";
+  services.xserver.xkb.options = "caps:escape";
+  services.libinput.enable = true;
+
+  environment.sessionVariables = {
+    XCURSOR_THEME = "breeze_cursors";
+    XCURSOR_SIZE = "20";
+  };
+
+  # Display manager & compositor session
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+
+    extraPackages = [pkgs.kdePackages.breeze];
+
+    settings = {
+      Theme = {
+        CursorTheme = "breeze_cursors";
+        CursorSize = 20;
+      };
+      General = {
+        GreeterEnvironment = lib.mkForce "XCURSOR_THEME=breeze_cursors,XCURSOR_SIZE=20";
+      };
+    };
+  };
+
+  services.displayManager.defaultSession = "ryoku-niri";
+  programs.niri.enable = true;
+  programs.firefox.enable = true;
+
+  # Portals (required at system level)
+  xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+      xdg-desktop-portal-gnome
+    ];
+  };
+
+  # Spicetify
+  programs.spicetify = {
+    enable = true;
+    #theme = "marketplace";
+    enabledCustomApps = with spicePkgs.apps; [
+      marketplace
+      newReleases
+      ncsVisualizer
+    ];
+    enabledExtensions = with spicePkgs.extensions; [
+      adblock
+      hidePodcasts
+      shuffle
+    ];
+  };
+
+  nixpkgs.config.allowUnfree = true;
+
+  # GPU / Vulkan support + 32-bit for Steam games
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  # Steam udev rules / controller support
+  hardware.steam-hardware.enable = true;
+
+  # Shell
+  programs.ryoku = {
+    enable = true;
+    shell = "zsh";
+    updateFlake = "/home/thom17/NixDotfiles";
+    defaultCompositor = "niri";
+    browser = "firefox";
+    apps = {
+      ryomanager.enable = true;
+      ryoni.enable = true;
+      ryotunes.enable = true;
+      ryoport.enable = true;
+      ryofiles.enable = true;
+      hikari.enable = true;
+    };
+  };
+
+  programs.ryoku.phone.enable = true;
+
+  # System services
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+  services.gnome.gnome-keyring.enable = true;
+  security.polkit.enable = true;
+  programs.direnv.enable = true;
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
+  services.fstrim.enable = true;
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
+  # Fonts
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
+
+  # User
+  users.users.root.shell = lib.mkForce pkgs.zsh;
+
+  users.users.thom17 = {
+    isNormalUser = true;
+    extraGroups = ["wheel" "networkmanager" "video" "input"];
+    shell = pkgs.zsh;
+  };
+
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+    shellInit = ''
+      export ZDOTDIR="$HOME/.config/zsh"
+    '';
+  };
+
+  # System packages
+  environment.systemPackages = with pkgs; [
+    xwayland-satellite
+    curl
+    wget
+    ripgrep
+    kdePackages.breeze
+    fzf
+    nautilus
+    vim
+    ntfs3g
+    neovim
+    tree
+    fd
+    git
+    udiskie
+    wlr-randr
+    polkit_gnome
+  ];
+
+  system.stateVersion = "26.11";
+}
