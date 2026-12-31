@@ -158,7 +158,11 @@ in {
   };
   services.displayManager.sddm = {
     enable = true;
-    wayland.enable = true;
+
+    wayland = {
+      enable = true;
+      compositor = "kwin";
+    };
 
     extraPackages = [pkgs.kdePackages.breeze];
 
@@ -167,12 +171,13 @@ in {
         CursorTheme = "breeze_cursors";
         CursorSize = 20;
       };
+
       General = {
-        GreeterEnvironment = lib.mkForce "XCURSOR_THEME=breeze_cursors,XCURSOR_SIZE=20";
+        # kwin needs the layer-shell integration; keep the cursor env vars too.
+        GreeterEnvironment = "QT_WAYLAND_SHELL_INTEGRATION=layer-shell,XCURSOR_THEME=breeze_cursors,XCURSOR_SIZE=20";
       };
     };
   };
-
   services.displayManager.defaultSession = "niri";
   programs.niri.enable = true;
   programs.firefox.enable = true;
