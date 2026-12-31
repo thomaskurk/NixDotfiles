@@ -144,6 +144,7 @@ in {
     hyprpicker
     steam-run
     localsend
+    fetch
     playerctl
     vscodium-fhs
     alpaca
