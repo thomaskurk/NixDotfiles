@@ -15,6 +15,11 @@ clear-scrollback() {
     zle -R
 }
 
+if command -v fzf >/dev/null 2>&1; then
+  eval "$(fzf --zsh)"
+fi
+export FZF_CTRL_R_OPTS="--height 40% --layout=reverse --border"
+
 zle -N clear-scrollback
 KEYTIMEOUT=1
 bindkey '^L' clear-scrollback

@@ -28,5 +28,4 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 bindkey '^Z' undo
-bindkey '^R' redo
-
+#bindkey '^R' history-incremental-search-backward
