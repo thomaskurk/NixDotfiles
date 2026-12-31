@@ -101,6 +101,11 @@ in {
         source ${pkgs.antidote}/share/antidote/antidote.zsh
         antidote load "$ZDOTDIR/zshrc/zsh_plugins.txt"
       '';
+
+      "noctalia/config.toml".text = ''
+        [shell]
+        polkit_agent = true
+      '';
     };
 
   home.packages = with pkgs; [

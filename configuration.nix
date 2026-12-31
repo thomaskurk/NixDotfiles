@@ -226,9 +226,7 @@ in {
   programs.noctalia = {
     enable = true;
     recommendedServices.enable = true;
-
-    # optional; see note below
-    # systemd.enable = true;
+    systemd.enable = true;
   };
 
   # System services
@@ -237,6 +235,19 @@ in {
   services.gnome.gnome-keyring.enable = true;
   security.polkit.enable = true;
   programs.direnv.enable = true;
+
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (
+        (action.id == "org.freedesktop.udisks2.filesystem-mount" ||
+         action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+         action.id == "org.freedesktop.udisks2.filesystem-mount-other-seat") &&
+        subject.isInGroup("wheel")
+      ) {
+        return polkit.Result.YES;
+      }
+    });
+  '';
 
   security.rtkit.enable = true;
 
