@@ -138,6 +138,24 @@ in {
   };
 
   # Display manager & compositor session
+  programs.qylock = {
+    enable = true;
+
+    # e.g. "nier-automata", "enfield", "clockwork/orbital", "osu", "Genshin"
+    theme = "clockwork/orbital";
+
+    sddm.enable = true;
+
+    quickshell.enable = true;
+
+    # Optional per-theme tweaks. Only use keys for the theme you selected.
+    themeOptions = {
+      clockwork.orbital = {
+        themeMode = "dark";
+        enableWindup = true;
+      };
+    };
+  };
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -289,6 +307,11 @@ in {
     git
     udiskie
     wlr-randr
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-ugly
   ];
 
   system.stateVersion = "26.11";

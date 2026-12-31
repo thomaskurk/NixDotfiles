@@ -2,6 +2,7 @@
   description = "NixOS Flake";
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
+    qylock.url = "github:Darkkal44/qylock";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -29,6 +30,7 @@
     helium-flake,
     noctalia,
     grub-theme,
+    qylock,
     ...
   }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
@@ -39,6 +41,7 @@
         home-manager.nixosModules.home-manager
         noctalia.nixosModules.default
         spicetify-nix.nixosModules.default
+        qylock.nixosModules.default
         {
           nixpkgs.overlays = [helium-flake.overlays.default];
         }
