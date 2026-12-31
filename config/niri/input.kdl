@@ -1,0 +1,19 @@
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            options "caps:escape"
+        }
+        repeat-rate 35
+        repeat-delay 200
+    }
+    touchpad {
+        tap
+        natural-scroll
+        dwt
+        drag true
+    }
+    mouse {
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+}

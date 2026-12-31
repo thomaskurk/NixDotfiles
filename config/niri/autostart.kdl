@@ -6,5 +6,8 @@ spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" 
 // daemon owns accent-color, so it is not set here.
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "adw-gtk3-dark"
 
+// Tray
+spawn-at-startup "udiskie --appindicator"
+
 // Noctalia shell
 spawn-at-startup "noctalia"

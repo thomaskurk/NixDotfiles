@@ -1,11 +1,10 @@
 include "autostart.kdl"
 include "lid.kdl"
-include "keyboard.kdl"
+include "input.kdl"
+include "rules.kdl"
 include "gpu.kdl"
 include "monitors.kdl"
 include "monitors_user.kdl"
 include "settings.kdl"
 include "rebinds.kdl"
-include "user.kdl"
-
 include "noctalia.kdl"

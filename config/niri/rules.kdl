@@ -1,0 +1,47 @@
+window-rule {
+    match app-id=r#"^(Alacritty|kitty|foot|org\.wezfurlong\.wezterm|com\.mitchellh\.ghostty)$"#
+
+    border {
+        on
+        width 2
+    }
+}
+
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="(v|V)ncviewer"
+    open-floating true
+}
+
+window-rule {
+    match app-id="firefox"
+    open-maximized true
+}
+
+window-rule {
+    match app-id="Spotify"
+    open-maximized true
+}
+
+window-rule {
+    match app-id="kitty"
+    opacity 0.9307
+}
+
+window-rule {
+    match app-id="localsend"
+    open-floating true
+    default-column-width { fixed 1280; }
+    default-window-height { fixed 820; }
+}
+
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}

@@ -105,8 +105,6 @@ binds {
     Super+Shift+KP_0 { move-window-to-workspace 10 focus=false; }
     Super+Page_Up { focus-workspace-up; }
     Super+Page_Down { focus-workspace-down; }
-    Super+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
-    Super+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Super+Shift+Page_Up { move-column-to-workspace-up; }
     Super+Shift+Page_Down { move-column-to-workspace-down; }
     Super+Ctrl+Page_Up { move-workspace-up; }
@@ -151,6 +149,12 @@ binds {
     Super+KP_Up { focus-workspace 8; }
     Super+KP_Prior { focus-workspace 9; }
     Super+KP_Insert { focus-workspace 10; }
+
+    Super+WheelScrollUp cooldown-ms=150 { focus-column-or-monitor-left; }
+    Super+WheelScrollDown cooldown-ms=150 { focus-column-or-monitor-right; }
+    Super+Shift+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Super+Shift+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+
     Super+Alt+KP_End { move-window-to-workspace 1; }
     Super+Alt+KP_Down { move-window-to-workspace 2; }
     Super+Alt+KP_Next { move-window-to-workspace 3; }
