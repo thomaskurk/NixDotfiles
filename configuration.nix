@@ -198,19 +198,25 @@ in {
   # Spicetify
   programs.spicetify = {
     enable = true;
-    #theme = "marketplace";
+
+    theme =
+      spicePkgs.themes.hazy
+      // {
+        overwriteAssets = true;
+      };
+
     enabledCustomApps = with spicePkgs.apps; [
       marketplace
       newReleases
       ncsVisualizer
     ];
+
     enabledExtensions = with spicePkgs.extensions; [
       adblock
       hidePodcasts
       shuffle
     ];
   };
-
   nixpkgs.config.allowUnfree = true;
 
   # GPU / Vulkan support + 32-bit for Steam games

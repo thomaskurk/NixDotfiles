@@ -153,6 +153,7 @@ in {
     playerctl
     vscodium-fhs
     alpaca
+    btop
     kitty
     jan
     xdg-ninja
