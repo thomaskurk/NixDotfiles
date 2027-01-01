@@ -1,3 +1,22 @@
+workspace "browser" {
+    layout {
+        gaps 12
+
+        struts {
+            left -12
+            right -12
+            bottom -12
+            top 0
+        }
+    }
+}
+
+window-rule {
+    match app-id=r#"firefox$"#
+    open-on-workspace "browser"
+    default-column-width { proportion 1.0; }
+}
+
 window-rule {
     match app-id=r#"^(Alacritty|kitty|foot|org\.wezfurlong\.wezterm|com\.mitchellh\.ghostty)$"#
 

@@ -4,9 +4,33 @@
   pkgs,
   spicetify-nix,
   grub-theme,
+  qylock,
   ...
 }: let
   spicePkgs = spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in let
+  system = pkgs.stdenv.hostPlatform.system;
+
+  qylockQs = qylock.legacyPackages.${system}.mkQuickshell {
+    defaultTheme = config.programs.qylock.theme;
+    themeOptions = config.programs.qylock.themeOptions;
+  };
+
+  qylockLock = pkgs.writeShellScriptBin "qylock-lock" ''
+    qm_qml=$(grep -oE '/nix/store/[^:" ]*-qtmultimedia[^:" ]*/lib/qt-6/qml' \
+      ${qylockQs}/bin/qylock-lock 2>/dev/null | head -n1)
+
+    if [ -n "$qm_qml" ]; then
+      qm_plugins="$(dirname "$qm_qml")/plugins"
+      if [ -n "$QT_PLUGIN_PATH" ]; then
+        export QT_PLUGIN_PATH="$qm_plugins:$QT_PLUGIN_PATH"
+      else
+        export QT_PLUGIN_PATH="$qm_plugins"
+      fi
+    fi
+
+    exec ${qylockQs}/bin/qylock-lock "$@"
+  '';
 in {
   imports = [
     ./hardware-configuration.nix
@@ -140,19 +164,13 @@ in {
   # Display manager & compositor session
   programs.qylock = {
     enable = true;
-
-    # e.g. "nier-automata", "enfield", "clockwork/orbital", "osu", "Genshin"
-    theme = "clockwork/orbital";
-
+    theme = "last-of-us";
     sddm.enable = true;
+    quickshell.enable = false;
 
-    quickshell.enable = true;
-
-    # Optional per-theme tweaks. Only use keys for the theme you selected.
     themeOptions = {
-      clockwork.orbital = {
+      last-of-us = {
         themeMode = "dark";
-        enableWindup = true;
       };
     };
   };
@@ -328,6 +346,7 @@ in {
     fd
     git
     udiskie
+    qylockLock
     wlr-randr
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base

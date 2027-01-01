@@ -151,12 +151,14 @@ in {
     localsend
     fetch
     playerctl
+    lua
     vscodium-fhs
     alpaca
     btop
     kitty
     jan
     xdg-ninja
+    qt6.qtmultimedia
     fastfetch
     (papirus-icon-theme.override {color = "white";})
     (prismlauncher.override {

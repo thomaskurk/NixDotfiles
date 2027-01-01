@@ -2,7 +2,10 @@
   description = "NixOS Flake";
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
-    qylock.url = "github:Darkkal44/qylock";
+    qylock = {
+      url = "github:Darkkal44/qylock";
+      inputs.nixpkgs.url = "github:NixOS/nixpkgs/e7439b6b14ad3cc35d05608ebca9bce01a25f5f8";
+    };
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -35,7 +38,7 @@
   }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = {inherit spicetify-nix grub-theme;};
+      specialArgs = {inherit spicetify-nix grub-theme qylock;};
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager
