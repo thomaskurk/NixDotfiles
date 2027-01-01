@@ -78,14 +78,28 @@ in {
 
   xdg.mimeApps = {
     enable = true;
+
     defaultApplications = {
       "text/plain" = ["nvim-wrapper.desktop"];
       "text/x-shellscript" = ["nvim-wrapper.desktop"];
       "application/x-shellscript" = ["nvim-wrapper.desktop"];
       "text/markdown" = ["nvim-wrapper.desktop"];
+
+      "image/jpeg" = ["org.gnome.eog.desktop"];
+      "image/png" = ["org.gnome.eog.desktop"];
+      "image/gif" = ["org.gnome.eog.desktop"];
+      "image/webp" = ["org.gnome.eog.desktop"];
+      "image/bmp" = ["org.gnome.eog.desktop"];
+      "image/tiff" = ["org.gnome.eog.desktop"];
+
+      "text/html" = ["firefox.desktop"];
+      "application/xhtml+xml" = ["firefox.desktop"];
+      "x-scheme-handler/http" = ["firefox.desktop"];
+      "x-scheme-handler/https" = ["firefox.desktop"];
+      "x-scheme-handler/about" = ["firefox.desktop"];
+      "x-scheme-handler/unknown" = ["firefox.desktop"];
     };
   };
-
   qt = {
     enable = true;
     platformTheme.name = "qt5ct";
@@ -171,6 +185,9 @@ in {
     btop
     kitty
     jan
+    amberol
+    pwvucontrol
+    clapper
     xdg-ninja
     qt6.qtmultimedia
     fastfetch

@@ -7,7 +7,7 @@ spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" 
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "adw-gtk3-dark"
 
 // Tray
-spawn-at-startup "udiskie --appindicator"
+spawn-at-startup "udiskie -t"
 
 // Noctalia shell
 spawn-at-startup "noctalia"
