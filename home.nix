@@ -105,6 +105,20 @@ in {
       "noctalia/config.toml".text = ''
         [shell]
         polkit_agent = true
+
+        [lockscreen]
+        enabled = false
+
+        [idle.behavior.lock]
+        timeout = 900
+        action = "command"
+        command = "qylock-lock"
+        enabled = true
+
+        [idle.behavior.suspend]
+        timeout = 1800
+        action = "suspend"
+        enabled = true
       '';
     };
 

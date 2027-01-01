@@ -118,7 +118,7 @@ binds {
     Super+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
     Super+Escape { spawn-sh "noctalia msg panel-toggle control-center"; }
     Super+comma { spawn-sh "noctalia msg settings-toggle"; }
-    Super+Shift+L { spawn-sh "noctalia msg session lock"; }
+    Super+Shift+L { spawn-sh "qylock-lock"; }
     Super+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Super+O { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Super+slash { show-hotkey-overlay; }
