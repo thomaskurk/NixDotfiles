@@ -260,6 +260,11 @@ in {
   security.polkit.enable = true;
   programs.direnv.enable = true;
 
+  services.logind.settings.Login = {
+    HandlePowerKey = "ignore";
+    HandlePowerKeyLongPress = "poweroff";
+  };
+
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
       if (
